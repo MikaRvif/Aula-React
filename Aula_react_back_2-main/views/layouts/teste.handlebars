@@ -1,0 +1,40 @@
+<h1>Lista de Dados</h1>
+
+<div class="teste_containers">
+
+    <a class="btn btn-primary" href="/">Adicionar</a>
+
+    {{#each teste}}
+
+        <div>
+            <p>
+                #{{this.id}} -
+                {{this.nome}}
+                {{this.email}}
+                {{this.idade}}
+                {{this.cidade}}
+            </p>
+
+            <a
+                href="/teste/editar/{{this.id}}"
+                class="btn btn-warning"
+            >
+                Editar
+            </a>
+
+            <form
+                action="/teste/deletar/{{this.id}}"
+                method="POST"
+                style="display:inline"
+                onsubmit="return confirm('Deseja excluir este usuário?')"
+            >
+                <button type="submit" class="btn btn-danger">
+                    Excluir
+                </button>
+            </form>
+
+        </div>
+
+    {{/each}}
+
+</div>
